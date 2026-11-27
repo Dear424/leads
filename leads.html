@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Hunter & Mini-CRM | ระบบหาลูกค้าและปิดการขาย</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background-color: #F4F5F7; color: #18181B; }
+    .card { background: white; border-radius: 1.5rem; border: 1px solid #E4E4E7; box-shadow: 0 4px 20px -4px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body class="pb-20">
+
+  <!-- Top Navbar -->
+  <nav class="bg-[#18181B] text-white sticky top-0 z-40 border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">LEAD HUNTER CRM</span>
+        <h1 class="font-bold text-base sm:text-lg">ระบบสแกนหาร้านคิวแน่น & ติดตามปิดดีล</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+          เปิดตัวเสกเดโม่ (Generator) →
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- KPI Dashboard -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="card p-4">
+        <div class="text-xs text-zinc-500">ร้านเป้าหมายทั้งหมด</div>
+        <div class="text-2xl font-bold mt-1" id="kpi-total">0 ร้าน</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-zinc-500">ส่งรูปตัวอย่างไปแล้ว</div>
+        <div class="text-2xl font-bold text-blue-600 mt-1" id="kpi-pitched">0 ร้าน</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-zinc-500">สนใจ / ขอรับลิงก์</div>
+        <div class="text-2xl font-bold text-amber-600 mt-1" id="kpi-interested">0 ร้าน</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-zinc-500">ปิดการขายสำเร็จ</div>
+        <div class="text-2xl font-bold text-emerald-600 mt-1" id="kpi-closed">0 ร้าน</div>
+      </div>
+    </div>
+
+    <!-- Step 1: 1-Click Google Radar -->
+    <section class="card p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg">1. เรดาร์ค้นหาร้านคิวแน่นบน IG อัตโนมัติ (คลิกเดียวเปิดหน้าค้นหา)</h2>
+          <p class="text-xs text-zinc-500">ระบบจะกรองเฉพาะร้านที่มีคำว่า "ปิดรับพรี / คิวเต็ม / สั่งทำ" มาให้คุณเลือกส่องทันที</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="openRadar('งานถัก โครเชต์ กระเป๋าแฮนด์เมด')" class="p-4 rounded-2xl border border-zinc-200 hover:border-black hover:bg-zinc-50 text-left transition group">
+          <div class="text-xs font-bold text-emerald-700 mb-1">หมวดที่ 1 • อัตราปิดดีลสูง</div>
+          <div class="font-bold text-sm group-hover:underline">ร้านงานถัก / โครเชต์ / แฮนด์เมด</div>
+          <div class="text-[11px] text-zinc-500 mt-1">ค้นหาร้านที่คิวยาวจนต้องปิดรับพรี</div>
+        </button>
+
+        <button onclick="openRadar('เค้กวันเกิด เค้กมินิมอล โฮมเมด')" class="p-4 rounded-2xl border border-zinc-200 hover:border-black hover:bg-zinc-50 text-left transition group">
+          <div class="text-xs font-bold text-rose-700 mb-1">หมวดที่ 2 • สั่งปรับแต่งเยอะ</div>
+          <div class="font-bold text-sm group-hover:underline">ร้านเค้กวันเกิด / เบเกอรี่สั่งทำ</div>
+          <div class="text-[11px] text-zinc-500 mt-1">ค้นหาร้านรับออเดอร์จำกัดคิวต่อวัน</div>
+        </button>
+
+        <button onclick="openRadar('เล็บปลอม งานปั้น ของขวัญแฮนด์เมด')" class="p-4 rounded-2xl border border-zinc-200 hover:border-black hover:bg-zinc-50 text-left transition group">
+          <div class="text-xs font-bold text-amber-700 mb-1">หมวดที่ 3 • รายละเอียดจุกจิก</div>
+          <div class="font-bold text-sm group-hover:underline">ร้านเล็บปลอม / งานปั้น / ของขวัญ</div>
+          <div class="text-[11px] text-zinc-500 mt-1">ค้นหาร้านที่แอดมินตอบแชทไม่ทัน</div>
+        </button>
+
+        <button onclick="openRadar('รับวาดรูป คอมมิชชั่น งานออกแบบ')" class="p-4 rounded-2xl border border-zinc-200 hover:border-black hover:bg-zinc-50 text-left transition group">
+          <div class="text-xs font-bold text-indigo-700 mb-1">หมวดที่ 4 • จัดคิวงานสร้างสรรค์</div>
+          <div class="font-bold text-sm group-hover:underline">ร้านรับวาดรูป / งานคอมมิชชั่น</div>
+          <div class="text-[11px] text-zinc-500 mt-1">ค้นหานักวาดที่เปิดรับคิวเป็นรอบๆ</div>
+        </button>
+      </div>
+
+      <!-- Custom Keyword Search -->
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
+        <input type="text" id="custom-niche" placeholder="หรือพิมพ์หมวดสินค้าอื่นที่อยากหา เช่น เสื้อถัก, เครื่องประดับ, เซรามิก..." class="flex-1 px-4 py-2.5 rounded-xl border border-zinc-300 text-xs sm:text-sm focus:outline-none focus:border-black" />
+        <button onclick="openCustomRadar()" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-xs sm:text-sm font-semibold hover:bg-black transition">
+          สแกนหาร้านคิวแน่นทันที
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Add & Score Lead -->
+    <section class="card p-6 space-y-4">
+      <div class="border-b border-zinc-100 pb-3">
+        <h2 class="font-bold text-base sm:text-lg">2. บันทึกร้านเป้าหมาย & ประเมินโอกาสปิดการขาย (Lead Scoring)</h2>
+        <p class="text-xs text-zinc-500">เจอร้านที่เข้าตาบน IG แล้วเอามาลงบันทึกไว้ตรงนี้ ระบบจะจัดเกรดและสร้างข้อความทักแชทให้ทันที</p>
+      </div>
+
+      <form onsubmit="addLead(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">ชื่อร้านค้า *</label>
+              <input type="text" id="lead-name" required placeholder="เช่น ร้านเค้กแม่นิดา" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">IG Handle / ลิงก์ติดต่อ *</label>
+              <input type="text" id="lead-handle" required placeholder="เช่น @nida_cake" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-xs sm:text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">จุดอ่อนที่เห็นในหน้า IG (เอาไว้ขยี้ตอนทัก)</label>
+            <input type="text" id="lead-pain" placeholder="เช่น คิวยาวข้ามเดือน / ต้องคอยตอบ DM เรื่องสีและขนาดทีละคน" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-xs sm:text-sm" />
+          </div>
+        </div>
+
+        <!-- Checklist คัดเกรด -->
+        <div class="lg:col-span-6 bg-zinc-50 p-4 rounded-2xl border border-zinc-200 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-zinc-800">เช็กลิสต์คัดเกรดลูกค้า (ติ๊กตามที่เห็นจริง)</span>
+              <span id="grade-preview" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-zinc-200 text-zinc-700">เกรด C (รอดูเชิง)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-zinc-200 cursor-pointer">
+                <input type="checkbox" class="score-chk" onchange="calcGrade()" /> คิวแน่น / ปิดรับพรีชั่วคราว
+              </label>
+              <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-zinc-200 cursor-pointer">
+                <input type="checkbox" class="score-chk" onchange="calcGrade()" /> สินค้าสั่งทำ / ปรับแต่งได้เยอะ
+              </label>
+              <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-zinc-200 cursor-pointer">
+                <input type="checkbox" class="score-chk" onchange="calcGrade()" /> ผู้ติดตาม 2,000+ (มีกำลังจ่าย)
+              </label>
+              <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-zinc-200 cursor-pointer">
+                <input type="checkbox" class="score-chk" onchange="calcGrade()" /> มีลูกค้าต่างชาติ / ขายราคาสูง
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition shadow-sm">
+            + เพิ่มร้านนี้เข้าตารางติดตาม (CRM)
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: CRM Pipeline Table -->
+    <section class="card p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg">3. ตารางติดตามการขายและสคริปต์ปิดดีล (Pipeline CRM)</h2>
+          <p class="text-xs text-zinc-500">กฎเหล็ก: กด "คัดลอกข้อความทัก" แล้วส่งพร้อมรูปแคปหน้าจอเดโม่ก่อนเสมอ</p>
+        </div>
+        <button onclick="exportLeadsCSV()" class="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold">
+          ดาวน์โหลดรายงาน (.CSV)
+        </button>
+      </div>
+
+      <div id="leads-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // ดึงข้อมูลจาก LocalStorage (บันทึกค้างไว้ในเครื่องตลอด)
+    let leads = JSON.parse(localStorage.getItem('agency_leads_v1') || '[]');
+
+    // ใส่ข้อมูลตัวอย่างเริ่มต้น 1 ร้านถ้ายังว่าง
+    if (leads.length === 0) {
+      leads = [
+        {
+          id: Date.now(),
+          name: 'ร้านถักแม่จันทร์ดา (ตัวอย่าง)',
+          handle: '@thak_mae_chanda',
+          pain: 'คิวงานถักยาวข้ามปี ปิดรับพรีชั่วคราว มีลูกค้า USA',
+          grade: 'A',
+          status: '2. ส่งรูป/ลิงก์แล้ว',
+          date: new Date().toLocaleDateString('th-TH')
+        }
+      ];
+      saveLeads();
+    }
+
+    function saveLeads() {
+      localStorage.setItem('agency_leads_v1', JSON.stringify(leads));
+      renderLeads();
+    }
+
+    function openRadar(keyword) {
+      const query = `site:instagram.com "${keyword}" ("ปิดรับพรี" OR "คิวเต็ม" OR "สั่งทำ" OR "Made to order")`;
+      window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+    }
+
+    function openCustomRadar() {
+      const kw = document.getElementById('custom-niche').value.trim();
+      if (!kw) return alert('พิมพ์หมวดสินค้าที่ต้องการค้นหาก่อนครับ');
+      openRadar(kw);
+    }
+
+    function calcGrade() {
+      const count = document.querySelectorAll('.score-chk:checked').length;
+      const badge = document.getElementById('grade-preview');
+      if (count >= 3) {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.innerText = 'เกรด A (ควรทำเดโม่ส่งด่วน!)';
+        return 'A';
+      } else if (count === 2) {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        badge.innerText = 'เกรด B (น่าสนใจ)';
+        return 'B';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-zinc-200 text-zinc-700';
+        badge.innerText = 'เกรด C (รอดูเชิง)';
+        return 'C';
+      }
+    }
+
+    function addLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const handle = document.getElementById('lead-handle').value.trim();
+      const pain = document.getElementById('lead-pain').value.trim() || 'คิวแน่น ตอบแชทเยอะ';
+      const grade = calcGrade();
+
+      leads.unshift({
+        id: Date.now(),
+        name,
+        handle,
+        pain,
+        grade,
+        status: '1. รอทำเดโม่ & ทักแชท',
+        date: new Date().toLocaleDateString('th-TH')
+      });
+
+      document.getElementById('lead-name').value = '';
+      document.getElementById('lead-handle').value = '';
+      document.getElementById('lead-pain').value = '';
+      document.querySelectorAll('.score-chk').forEach(c => c.checked = false);
+      calcGrade();
+      saveLeads();
+    }
+
+    function updateStatus(id, newStatus) {
+      const item = leads.find(l => l.id === id);
+      if (item) { item.status = newStatus; saveLeads(); }
+    }
+
+    function deleteLead(id) {
+      if (confirm('ต้องการลบรายชื่อร้านนี้ออกจากตารางใช่ไหมครับ?')) {
+        leads = leads.filter(l => l.id !== id);
+        saveLeads();
+      }
+    }
+
+    function copyFirstPitch(name, pain) {
+      const msg = `สวัสดีครับพี่แอดมินร้าน ${name} 🙏 ติดตามดูผลงานของร้านมานาน ชอบงานของร้านพี่มากๆ ครับ พอดีเห็นว่า${pain} ผมเลยลองออกแบบตัวอย่าง "หน้าร้าน + ระบบจัดคิวอัตโนมัติ" ของร้านพี่ไว้ให้ดูเป็นไอเดียครับ (ส่งเป็นรูปให้ดูก่อนจะได้ไม่ต้องกดลิงก์แปลกๆ ครับ) ถ้าพี่สนใจอยากลองกดเล่นตัวเว็บจริง ทักบอกได้เลยนะครับ เดี๋ยวผมส่งลิงก์ให้ลองกดดูครับ 😊`;
+      navigator.clipboard.writeText(msg);
+      alert(`คัดลอกข้อความทักแชทสำหรับ "${name}" เรียบร้อย!\n\nอย่าลืมแนบรูปแคปหน้าจอเดโม่ส่งไปพร้อมข้อความนี้นะครับ`);
+    }
+
+    function copyFollowUp(name) {
+      const msg = `สวัสดีครับพี่แอดมินร้าน ${name} 🙏 พอดีเห็นข้อความก่อนหน้าอาจจะตกหล่นไป เลยแวะมาส่งรูปหน้า "ระบบจัดคิวอัตโนมัติ" ที่ผมลองทำให้ร้านพี่ดูเพิ่มเติมครับ เผื่อช่วยประหยัดเวลาแอดมินตอบแชทได้ครับ พี่ลองดูภาพได้เลยนะครับ ไม่ต้องเกรงใจครับ 😊`;
+      navigator.clipboard.writeText(msg);
+      alert(`คัดลอกข้อความติดตามผล (Follow-up) สำหรับ "${name}" เรียบร้อย!`);
+    }
+
+    function renderLeads() {
+      document.getElementById('kpi-total').innerText = `${leads.length} ร้าน`;
+      document.getElementById('kpi-pitched').innerText = `${leads.filter(l => l.status.startsWith('2')).length} ร้าน`;
+      document.getElementById('kpi-interested').innerText = `${leads.filter(l => l.status.startsWith('3') || l.status.startsWith('4')).length} ร้าน`;
+      document.getElementById('kpi-closed').innerText = `${leads.filter(l => l.status.startsWith('5')).length} ร้าน`;
+
+      const container = document.getElementById('leads-list');
+      if (leads.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">ยังไม่มีรายชื่อร้านเป้าหมาย กดปุ่มเรดาร์ด้านบนเพื่อเริ่มค้นหาได้เลยครับ</p>`;
+        return;
+      }
+
+      container.innerHTML = leads.map(l => {
+        const gradeColor = l.grade === 'A' ? 'bg-emerald-100 text-emerald-800' : (l.grade === 'B' ? 'bg-amber-100 text-amber-800' : 'bg-zinc-200 text-zinc-700');
+        return `
+          <div class="p-4 rounded-2xl border border-zinc-200 bg-zinc-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${gradeColor}">เกรด ${l.grade}</span>
+                <span class="font-bold text-sm text-zinc-900">${l.name}</span>
+                <span class="text-xs font-medium text-blue-600">${l.handle}</span>
+                <span class="text-[11px] text-zinc-400">• บันทึกเมื่อ ${l.date}</span>
+              </div>
+              <p class="text-xs text-zinc-600">จุดที่แก้ได้: ${l.pain}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="updateStatus(${l.id}, this.value)" class="px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs font-semibold">
+                <option value="1. รอทำเดโม่ & ทักแชท" ${l.status.startsWith('1') ? 'selected' : ''}>1. รอทำเดโม่ & ทักแชท</option>
+                <option value="2. ส่งรูป/ลิงก์แล้ว" ${l.status.startsWith('2') ? 'selected' : ''}>2. ส่งรูปตัวอย่างแล้ว</option>
+                <option value="3. ลูกค้าตอบกลับ/ขอรับลิงก์" ${l.status.startsWith('3') ? 'selected' : ''}>3. สนใจ / ขอรับลิงก์</option>
+                <option value="4. เสนอราคาปิดดีล" ${l.status.startsWith('4') ? 'selected' : ''}>4. เสนอราคาปิดดีล</option>
+                <option value="5. ปิดการขายสำเร็จ!" ${l.status.startsWith('5') ? 'selected' : ''}>5. ปิดการขายสำเร็จ!</option>
+              </select>
+
+              <button onclick="copyFirstPitch('${l.name.replace(/'/g, "\\'")}', '${l.pain.replace(/'/g, "\\'")}')" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs font-semibold transition">
+                คัดลอกสคริปต์ทัก
+              </button>
+              <button onclick="copyFollowUp('${l.name.replace(/'/g, "\\'")}')" class="px-3 py-2 rounded-xl bg-white border border-zinc-300 hover:bg-zinc-100 text-xs font-semibold transition">
+                สคริปต์ตามงาน
+              </button>
+              <button onclick="deleteLead(${l.id})" class="p-2 text-zinc-400 hover:text-red-600 text-xs" title="ลบ">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportLeadsCSV() {
+      const rows = [['วันที่', 'เกรด', 'ชื่อร้าน', 'IG/ติดต่อ', 'Pain Point', 'สถานะ']];
+      leads.forEach(l => rows.push([l.date, l.grade, l.name, l.handle, l.pain, l.status]));
+      const csv = "data:text/csv;charset=utf-8,\uFEFF" + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = encodeURI(csv);
+      a.download = 'agency_leads_crm.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    renderLeads();
+  </script>
+</body>
+</html>
